@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DentaNova Diş Kliniği | Modern Diş Sağlığı Merkezi</title>
+  <meta name="description" content="DentaNova Diş Kliniği; implant, ortodonti, çocuk diş hekimliği, estetik diş hekimliği ve online randevu hizmetleri." />
+  <meta name="keywords" content="diş hekimi, diş kliniği, implant, diş teli, ortodonti, çocuk diş hekimi, estetik diş, randevu" />
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2300525f'/%3E%3Cpath d='M50 13c-16 0-28 12-28 28 0 20 12 45 20 45 5 0 4-19 8-19s3 19 8 19c8 0 20-25 20-45 0-16-12-28-28-28z' fill='white'/%3E%3C/svg%3E" />
+  <style>
+    :root{
+      --dark:#051f26;
+      --dark-2:#0b343d;
+      --primary:#006f7f;
+      --primary-2:#0fa3b1;
+      --soft:#edf7f8;
+      --cream:#f8f5ef;
+      --gold:#c49a4a;
+      --text:#102f37;
+      --muted:#657b83;
+      --white:#ffffff;
+      --line:#e4eef0;
+      --shadow:0 24px 70px rgba(5,31,38,.14);
+      --radius:28px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,Arial,sans-serif;background:#f7fafb;color:var(--text);line-height:1.65;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#f8fbfc 0%,#f1f6f7 52%,#ffffff 100%);z-index:-3}
+    body::after{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(5,31,38,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(5,31,38,.025) 1px,transparent 1px);background-size:46px 46px;opacity:.45;z-index:-2;pointer-events:none}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1200px,92%);margin:auto}
+    .reveal{opacity:0;transform:translateY(36px);transition:1s cubic-bezier(.2,.8,.2,1)}
+    .reveal.active{opacity:1;transform:translateY(0)}
+    .topbar{background:var(--dark);color:rgba(255,255,255,.84);font-size:13px;padding:10px 0;letter-spacing:.2px}
+    .topbar .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(5,31,38,.08)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .logo{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:900;letter-spacing:-.6px;color:var(--dark)}
+    .logo-icon{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--dark),var(--primary));display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,111,127,.23)}
+    nav ul{display:flex;align-items:center;gap:26px;list-style:none;font-weight:700;font-size:14px;color:#173840}
+    nav a{transition:.25s}
+    nav a:hover{color:var(--primary)}
+    .nav-btn{background:var(--dark);color:white;padding:12px 18px;border-radius:999px;box-shadow:0 16px 32px rgba(5,31,38,.18)}
+    .menu-btn{display:none;background:var(--dark);color:white;border:0;border-radius:12px;padding:10px 13px;font-size:18px}
+    .hero{position:relative;min-height:790px;padding:105px 0 88px;background:linear-gradient(90deg,rgba(5,31,38,.93) 0%,rgba(5,31,38,.80) 45%,rgba(5,31,38,.48) 100%),url('https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1900&q=90') center/cover fixed;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 50%,rgba(0,0,0,.18));z-index:0}
+    .hero::after{content:"";position:absolute;right:-160px;top:-140px;width:480px;height:480px;background:radial-gradient(circle,rgba(15,163,177,.24),transparent 70%);filter:blur(22px)}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
+    .badge{display:inline-flex;align-items:center;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:11px 18px;backdrop-filter:blur(12px);font-size:12px;text-transform:uppercase;letter-spacing:1.7px;font-weight:800;margin-bottom:24px}
+    h1{font-size:clamp(43px,5.8vw,78px);line-height:1.02;letter-spacing:-2.7px;color:white;max-width:780px;margin-bottom:25px;font-weight:900}
+    .hero p{color:rgba(255,255,255,.78);font-size:18px;max-width:650px;margin-bottom:32px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:15px 23px;font-weight:900;cursor:pointer;transition:.25s;font-size:15px}
+    .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:white;box-shadow:0 18px 38px rgba(0,111,127,.35)}
+    .btn-light{background:rgba(255,255,255,.95);color:var(--dark);border:1px solid rgba(255,255,255,.6)}
+    .btn:hover{transform:translateY(-3px)}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:670px}
+    .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:24px;padding:22px;backdrop-filter:blur(14px);color:rgba(255,255,255,.78)}
+    .stat b{display:block;color:white;font-size:31px;line-height:1;font-weight:900;margin-bottom:7px}
+    .hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:38px;padding:18px;box-shadow:0 32px 85px rgba(0,0,0,.34);backdrop-filter:blur(16px);position:relative;overflow:hidden}
+    .clinic-slider{height:450px;border-radius:28px;position:relative;overflow:hidden;background:#ddd}
+    .slide{position:absolute;inset:0;background-position:center;background-size:cover;opacity:0;transform:scale(1.08);animation:slideShow 21s infinite}
+    .slide:nth-child(1){background-image:linear-gradient(180deg,transparent,rgba(0,0,0,.24)),url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1300&q=90');animation-delay:0s}
+    .slide:nth-child(2){background-image:linear-gradient(180deg,transparent,rgba(0,0,0,.24)),url('https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1300&q=90');animation-delay:7s}
+    .slide:nth-child(3){background-image:linear-gradient(180deg,transparent,rgba(0,0,0,.24)),url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1300&q=90');animation-delay:14s}
+    @keyframes slideShow{0%{opacity:0;transform:scale(1.08)}7%{opacity:1}31%{opacity:1;transform:scale(1)}40%{opacity:0}100%{opacity:0}}
+    .floating{position:absolute;left:28px;bottom:28px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.75);border-radius:24px;padding:20px 22px;box-shadow:0 20px 45px rgba(0,0,0,.24);max-width:330px}
+    .floating strong{display:block;color:var(--dark);font-size:18px;margin-bottom:3px}
+    .floating span{color:var(--muted);font-size:14px}
+    section{padding:88px 0}
+    .section-head{text-align:center;margin-bottom:46px}
+    .section-head span{display:inline-block;color:var(--primary);font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:900;margin-bottom:9px}
+    .section-head h2{font-size:clamp(30px,4vw,48px);line-height:1.12;letter-spacing:-1.4px;color:var(--dark);margin-bottom:12px}
+    .section-head p{max-width:760px;margin:auto;color:var(--muted);font-size:16px}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 14px 38px rgba(5,31,38,.07);transition:.35s;position:relative;overflow:hidden}
+    .card::before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--primary),var(--gold));transform:scaleX(0);transform-origin:left;transition:.35s}
+    .card:hover{transform:translateY(-9px);box-shadow:var(--shadow)}
+    .card:hover::before{transform:scaleX(1)}
+    .icon{width:56px;height:56px;border-radius:18px;background:var(--soft);display:grid;place-items:center;margin-bottom:18px}
+    .card h3{color:var(--dark);font-size:19px;margin-bottom:9px}
+    .card p{color:var(--muted);font-size:15px}
+    .about{background:white}
+    .about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:center}
+    .about-img{height:500px;border-radius:34px;background:linear-gradient(180deg,rgba(5,31,38,.02),rgba(5,31,38,.12)),url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1300&q=90') center/cover;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .about-img::after{content:"Kişiye özel tedavi planlaması";position:absolute;left:26px;bottom:26px;background:rgba(255,255,255,.94);padding:15px 19px;border-radius:18px;font-weight:900;color:var(--dark);box-shadow:0 16px 38px rgba(0,0,0,.14)}
+    .text-head{text-align:left;margin-bottom:18px}
+    .text-head span{display:inline-block;color:var(--primary);font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:900;margin-bottom:9px}
+    .text-head h2{font-size:clamp(30px,3.8vw,47px);line-height:1.12;letter-spacing:-1.3px;color:var(--dark);margin-bottom:14px}
+    .text-head p{color:var(--muted);font-size:16px;margin-bottom:15px}
+    .checklist{display:grid;gap:14px;margin-top:22px}
+    .check{display:flex;gap:12px;align-items:flex-start;color:var(--muted);background:#f8fbfc;border:1px solid var(--line);padding:15px;border-radius:18px}
+    .check b{color:var(--primary);font-size:18px;line-height:1}
+    .why-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:stretch}
+    .why-panel{background:linear-gradient(135deg,var(--dark),var(--dark-2));border-radius:34px;padding:36px;color:white;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .why-panel::after{content:"";position:absolute;right:-90px;bottom:-100px;width:260px;height:260px;background:radial-gradient(circle,rgba(15,163,177,.28),transparent 68%)}
+    .why-panel h2{font-size:clamp(30px,4vw,48px);line-height:1.12;letter-spacing:-1.2px;margin-bottom:16px;position:relative;z-index:1}
+    .why-panel p{color:rgba(255,255,255,.78);max-width:700px;position:relative;z-index:1}
+    .why-list{display:grid;gap:16px}
+    .why-item{background:white;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 14px 35px rgba(5,31,38,.07)}
+    .why-item h3{color:var(--dark);margin-bottom:8px}
+    .why-item p{color:var(--muted);font-size:15px}
+    .treatment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .treatment{min-height:290px;border-radius:30px;overflow:hidden;position:relative;box-shadow:var(--shadow);background:#ddd;transition:.35s}
+    .treatment:hover{transform:translateY(-8px)}
+    .treatment::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(5,31,38,.78));z-index:1}
+    .treatment:nth-child(1){background:url('https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1000&q=90') center/cover}
+    .treatment:nth-child(2){background:url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1000&q=90') center/cover}
+    .treatment:nth-child(3){background:url('https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1000&q=90') center/cover}
+    .treatment:nth-child(4){background:url('https://images.unsplash.com/photo-1551190822-a9333d879b1f?auto=format&fit=crop&w=1000&q=90') center/cover}
+    .treatment:nth-child(5){background:url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=90') center/cover}
+    .treatment:nth-child(6){background:url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=90') center/cover}
+    .treatment-content{position:absolute;left:24px;right:24px;bottom:24px;z-index:2;color:white}
+    .treatment-content h3{font-size:22px;margin-bottom:7px}
+    .treatment-content p{color:rgba(255,255,255,.82);font-size:14px}
+    .emergency{background:linear-gradient(135deg,var(--cream),#ffffff);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .emergency-box{display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center;background:white;border:1px solid var(--line);border-radius:34px;padding:34px;box-shadow:var(--shadow)}
+    .emergency-box h2{font-size:clamp(28px,3.4vw,42px);color:var(--dark);letter-spacing:-1px;margin-bottom:8px}
+    .emergency-box p{color:var(--muted);max-width:780px}
+    .process{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+    .step{background:white;border:1px solid var(--line);border-radius:26px;padding:25px;box-shadow:0 14px 34px rgba(5,31,38,.07);position:relative}
+    .step::before{counter-increment:step;content:"0" counter(step);display:block;font-size:13px;font-weight:900;color:var(--gold);letter-spacing:1.4px;margin-bottom:14px}
+    .step h3{color:var(--dark);margin-bottom:8px}
+    .step p{color:var(--muted);font-size:15px}
+    .doctors{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .doctor{background:white;border-radius:30px;overflow:hidden;box-shadow:0 16px 42px rgba(5,31,38,.09);border:1px solid var(--line);transition:.35s}
+    .doctor:hover{transform:translateY(-9px)}
+    .doctor-img{height:295px;background:#dff3f5 center/cover;transition:.55s}
+    .doctor:hover .doctor-img{transform:scale(1.045)}
+    .doctor:nth-child(1) .doctor-img{background-image:url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=90')}
+    .doctor:nth-child(2) .doctor-img{background-image:url('https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&q=90')}
+    .doctor:nth-child(3) .doctor-img{background-image:url('https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=900&q=90')}
+    .doctor-body{padding:24px}
+    .doctor-body small{color:var(--primary);font-weight:900;text-transform:uppercase;letter-spacing:.7px;font-size:11px}
+    .doctor-body h3{color:var(--dark);font-size:22px;margin:5px 0 8px}
+    .doctor-body p{color:var(--muted);font-size:15px}
+    .appointment{background:linear-gradient(135deg,var(--dark),var(--primary));color:white;position:relative;overflow:hidden}
+    .appointment::before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1800&q=85') center/cover fixed;opacity:.10}
+    .appointment .container{position:relative;z-index:1}
+    .appointment .section-head h2,.appointment .section-head p,.appointment .section-head span{color:white}
+    .form-wrap{display:grid;grid-template-columns:.78fr 1.22fr;gap:25px;align-items:start}
+    .info-box{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:28px;border-radius:30px;backdrop-filter:blur(14px)}
+    .info-box h3{font-size:27px;margin-bottom:14px;color:white}
+    .info-line{margin:15px 0;color:#eaf9fb;font-size:15px}
+    form{background:white;color:var(--text);padding:31px;border-radius:31px;box-shadow:0 28px 75px rgba(0,0,0,.25)}
+    .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+    label{font-weight:800;font-size:14px;margin-bottom:6px;display:block;color:var(--dark)}
+    input,select,textarea{width:100%;padding:14px 15px;border-radius:15px;border:1px solid #dce8ea;font:inherit;outline:none;background:#fbfeff}
+    input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(0,111,127,.12)}
+    textarea{min-height:112px;resize:vertical}
+    .full{grid-column:1/-1}
+    .kvkk{font-size:13px;color:var(--muted);display:flex;gap:9px;align-items:flex-start;margin-top:12px}
+    .kvkk input{width:auto;margin-top:4px}
+    .success{display:none;margin-top:14px;background:#e8fff2;color:#116b38;padding:13px;border-radius:14px;font-weight:800}
+    .comments{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .stars{color:var(--gold);margin-bottom:10px;letter-spacing:2px}
+    .location-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:25px;align-items:stretch}
+    .map{min-height:390px;border:0;border-radius:31px;box-shadow:var(--shadow);width:100%}
+    .footer{background:var(--dark);color:white;padding:50px 0 24px}
+    .footer-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:25px;margin-bottom:30px}
+    .footer p,.footer a{color:#cde4e8;font-size:15px}
+    .footer h3{margin-bottom:13px;color:white}
+    .copy{border-top:1px solid rgba(255,255,255,.13);padding-top:18px;color:#cde4e8;font-size:14px;text-align:center}
+    .whatsapp{position:fixed;right:20px;bottom:20px;width:62px;height:62px;border-radius:50%;background:#25d366;color:white;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:30;animation:whatsPulse 2.5s infinite}
+    @keyframes whatsPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.48)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;align-items:center;justify-content:center;padding:20px}
+    .modal-content{background:white;border-radius:24px;padding:28px;max-width:720px;max-height:85vh;overflow:auto;box-shadow:var(--shadow)}
+    .modal-content h2{margin-bottom:12px;color:var(--dark)}
+    .modal-content p{color:var(--muted);margin-bottom:12px}
+    .close{float:right;background:#eef7f8;border:0;border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:800}
+    @media(max-width:960px){
+      nav ul{display:none;position:absolute;top:79px;left:4%;right:4%;background:white;box-shadow:var(--shadow);border-radius:22px;padding:22px;flex-direction:column;align-items:flex-start}
+      nav ul.active{display:flex}
+      .menu-btn{display:block}
+      .hero{background-attachment:scroll;padding:70px 0;min-height:auto}
+      .hero-grid,.about-grid,.why-grid,.form-wrap,.location-grid,.emergency-box{grid-template-columns:1fr}
+      .cards,.process{grid-template-columns:repeat(2,1fr)}
+      .treatment-grid,.doctors,.comments,.footer-grid{grid-template-columns:1fr}
+      .hero-stats{grid-template-columns:1fr}
+      .clinic-slider{height:340px}
+      .floating{position:relative;left:auto;bottom:auto;margin:-62px 18px 0}
+    }
+    @media(max-width:560px){
+      .cards,.process,.form-grid{grid-template-columns:1fr}
+      .full{grid-column:auto}
+      .topbar .container{font-size:12px}
+      section{padding:62px 0}
+      h1{font-size:42px;letter-spacing:-1.5px}
+      .hero-actions .btn,.emergency-box .btn{width:100%}
+      .about-img{height:360px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div>Atatürk Bulvarı No:24, İstanbul</div>
+      <div>0212 000 00 00 &nbsp; | &nbsp; Pazartesi - Cumartesi 09:00 - 19:00</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo"><span class="logo-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8 2 5 5 5 9c0 5 3 11 5 11 1.3 0 1-4 2-4s.7 4 2 4c2 0 5-6 5-11 0-4-3-7-7-7z" fill="white"/></svg></span><span>DentaNova</span></a>
+      <nav>
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <ul id="menu">
+          <li><a href="#hakkimizda">Hakkımızda</a></li>
+          <li><a href="#hizmetler">Hizmetler</a></li>
+          <li><a href="#nedenbiz">Neden Biz</a></li>
+          <li><a href="#doktorlar">Doktorlar</a></li>
+          <li><a href="#konum">Konum</a></li>
+          <li><a class="nav-btn" href="#randevu">Randevu Al</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="badge">Modern Dental Care</div>
+          <h1>Gülüşünüz için sakin, güvenilir ve ileri teknoloji destekli diş hekimliği.</h1>
+          <p>DentaNova Diş Kliniği; implant, diş teli, çocuk diş hekimliği, estetik diş tedavileri ve koruyucu ağız bakımı alanlarında hastalarına konforlu bir klinik deneyimi sunar.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#randevu">Randevu Talebi Oluştur</a>
+            <a class="btn btn-light" href="#hizmetler">Tedavileri İncele</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><b>12+</b>Yıllık klinik deneyim</div>
+            <div class="stat"><b>3</b>Uzman hekim kadrosu</div>
+            <div class="stat"><b>4.9</b>Hasta memnuniyeti</div>
+          </div>
+        </div>
+        <div class="hero-card reveal">
+          <div class="clinic-slider">
+            <div class="slide"></div>
+            <div class="slide"></div>
+            <div class="slide"></div>
+          </div>
+          <div class="floating">
+            <strong>Aynı gün randevu talebi</strong>
+            <span>Formu doldurun, uygun saatler için sizinle iletişime geçilsin.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hakkimizda" class="about">
+      <div class="container about-grid">
+        <div class="about-img reveal"></div>
+        <div class="reveal">
+          <div class="text-head">
+            <span>Hakkımızda</span>
+            <h2>Diş sağlığında güven, konfor ve doğru tedavi planlaması.</h2>
+            <p>DentaNova, her hastanın ihtiyacını ayrı değerlendiren, tedavi sürecini şeffaf şekilde anlatan ve modern klinik altyapısıyla hizmet veren bir ağız ve diş sağlığı merkezidir.</p>
+            <p>Muayeneden tedavi sonrasına kadar tüm süreçlerde hastalarımızın kendini güvende hissetmesini, doğru bilgilendirilmesini ve konforlu bir deneyim yaşamasını önemsiyoruz.</p>
+          </div>
+          <div class="checklist">
+            <div class="check"><b>✓</b><span>Detaylı muayene sonrası kişiye özel tedavi planı hazırlanır.</span></div>
+            <div class="check"><b>✓</b><span>İmplant, ortodonti, estetik diş ve çocuk diş tedavileri aynı merkezde sunulur.</span></div>
+            <div class="check"><b>✓</b><span>Herhangi bir ağrı, kırık, hassasiyet veya acil durumda kliniğimizle iletişime geçebilirsiniz.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hizmetler">
+      <div class="container">
+        <div class="section-head reveal">
+          <span>Hizmetlerimiz</span>
+          <h2>Ağız ve diş sağlığında kapsamlı tedaviler</h2>
+          <p>İhtiyacınıza göre estetik, cerrahi, koruyucu ve çocuklara özel diş tedavileri aynı çatı altında planlanır.</p>
+        </div>
+        <div class="treatment-grid">
+          <div class="treatment reveal"><div class="treatment-content"><h3>İmplant Tedavisi</h3><p>Eksik dişlerin yerine doğal görünümlü, sağlam ve uzun ömürlü çözümler.</p></div></div>
+          <div class="treatment reveal"><div class="treatment-content"><h3>Diş Teli ve Ortodonti</h3><p>Çapraşıklık, kapanış problemleri ve estetik hizalama için tedavi planları.</p></div></div>
+          <div class="treatment reveal"><div class="treatment-content"><h3>Çocuk Diş Hekimliği</h3><p>Çocuklara özel nazik yaklaşım, koruyucu uygulamalar ve düzenli takip.</p></div></div>
+          <div class="treatment reveal"><div class="treatment-content"><h3>Estetik Diş Hekimliği</h3><p>Gülüş tasarımı, zirkonyum kaplama ve diş beyazlatma uygulamaları.</p></div></div>
+          <div class="treatment reveal"><div class="treatment-content"><h3>Kanal Tedavisi</h3><p>Dişi korumaya yönelik modern, konforlu ve hassas endodontik işlemler.</p></div></div>
+          <div class="treatment reveal"><div class="treatment-content"><h3>Diş Taşı Temizliği</h3><p>Diş eti sağlığını korumaya yardımcı profesyonel temizlik uygulamaları.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nedenbiz" class="about">
+      <div class="container why-grid">
+        <div class="why-panel reveal">
+          <h2>Neden DentaNova?</h2>
+          <p>Diş tedavisi yalnızca teknik bir işlem değil, aynı zamanda güven ve iletişim sürecidir. Bu yüzden her hastamızın beklentisini dinler, tedavi seçeneklerini anlaşılır şekilde açıklar ve en doğru planı birlikte oluştururuz.</p>
+        </div>
+        <div class="why-list">
+          <div class="why-item reveal"><h3>Şeffaf Bilgilendirme</h3><p>Tedavi öncesinde süreç, süre, alternatifler ve dikkat edilmesi gerekenler açıkça anlatılır.</p></div>
+          <div class="why-item reveal"><h3>Hijyenik Klinik Ortamı</h3><p>Sterilizasyon, hasta güvenliği ve konforlu tedavi alanları öncelikli standartlarımızdandır.</p></div>
+          <div class="why-item reveal"><h3>Modern Tedavi Yaklaşımı</h3><p>Dijital görüntüleme, doğru teşhis ve kişiye özel planlama ile daha kontrollü süreçler hedeflenir.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="emergency">
+      <div class="container emergency-box reveal">
+        <div>
+          <h2>Ağrı, kırık diş veya ani hassasiyet durumunda bize ulaşabilirsiniz.</h2>
+          <p>Diş ağrısı, dolgu düşmesi, diş kırılması, şişlik veya çocuklarda ani gelişen şikayetlerde randevu talebi oluşturabilir ya da kliniğimizle iletişime geçebilirsiniz.</p>
+        </div>
+        <a class="btn btn-primary" href="#randevu">Hızlı Randevu Al</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head reveal">
+          <span>Tedavi Süreci</span>
+          <h2>Randevudan tedavi sonrasına kadar net bir süreç</h2>
+          <p>Hastalarımızın kendini güvende hissetmesi için her adımı açık, sade ve anlaşılır şekilde ilerletiyoruz.</p>
+        </div>
+        <div class="process">
+          <div class="step reveal"><h3>Randevu Talebi</h3><p>Form üzerinden talebinizi iletin, uygun saatler için sizinle iletişime geçilsin.</p></div>
+          <div class="step reveal"><h3>Detaylı Muayene</h3><p>Şikayetiniz dinlenir, gerekli kontroller yapılır ve mevcut durum değerlendirilir.</p></div>
+          <div class="step reveal"><h3>Tedavi Planı</h3><p>Size en uygun tedavi seçenekleri, süreç ve beklentiler açıkça paylaşılır.</p></div>
+          <div class="step reveal"><h3>Takip ve Kontrol</h3><p>Tedavi sonrası kontrollerle ağız ve diş sağlığınız düzenli şekilde takip edilir.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="doktorlar" class="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span>Uzman Kadro</span>
+          <h2>Alanında deneyimli hekimler</h2>
+          <p>Her hasta için detaylı değerlendirme, doğru yönlendirme ve kişiye özel tedavi yaklaşımı.</p>
+        </div>
+        <div class="doctors">
+          <div class="doctor reveal"><div class="doctor-img"></div><div class="doctor-body"><small>Estetik Diş Hekimi</small><h3>Dt. Elif Arslan</h3><p>Gülüş tasarımı, zirkonyum kaplama ve diş beyazlatma uygulamaları üzerine çalışır.</p></div></div>
+          <div class="doctor reveal"><div class="doctor-img"></div><div class="doctor-body"><small>İmplantoloji</small><h3>Dr. Mert Kaya</h3><p>İmplant planlaması, cerrahi uygulamalar ve ileri diş tedavileriyle ilgilenir.</p></div></div>
+          <div class="doctor reveal"><div class="doctor-img"></div><div class="doctor-body"><small>Ortodonti</small><h3>Uzm. Dt. Zeynep Demir</h3><p>Diş teli, şeffaf plak ve kapanış problemleri üzerine tedavi planlaması yapar.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="randevu" class="appointment">
+      <div class="container">
+        <div class="section-head reveal">
+          <span>Online Randevu</span>
+          <h2>Randevu talep formu</h2>
+          <p>Randevu talebinizi oluşturun, uygun saatler ve tedavi bilgilendirmesi için sizinle iletişime geçilsin.</p>
+        </div>
+        <div class="form-wrap">
+          <div class="info-box reveal">
+            <h3>İletişim ve Randevu</h3>
+            <div class="info-line">Telefon: 0212 000 00 00</div>
+            <div class="info-line">WhatsApp: Numara eklenecek</div>
+            <div class="info-line">Çalışma Saatleri: 09:00 - 19:00</div>
+            <div class="info-line">Adres: Atatürk Bulvarı No:24, İstanbul</div>
+            <p style="margin-top:16px;color:#eaf9fb">Ağrı, kırık diş, diş eti şişliği veya ani hassasiyet gibi durumlarda kliniğimizle iletişime geçebilirsiniz.</p>
+          </div>
+          <form id="appointmentForm" class="reveal">
+            <div class="form-grid">
+              <div><label>Ad Soyad</label><input required type="text" placeholder="Adınız Soyadınız" /></div>
+              <div><label>Telefon</label><input required type="tel" placeholder="05xx xxx xx xx" /></div>
+              <div><label>Hizmet</label><select required><option value="">Seçiniz</option><option>İmplant Tedavisi</option><option>Diş Teli / Ortodonti</option><option>Çocuk Diş Hekimliği</option><option>Estetik Diş Hekimliği</option><option>Kanal Tedavisi</option><option>Genel Muayene</option></select></div>
+              <div><label>Randevu Tarihi</label><input required type="date" /></div>
+              <div class="full"><label>Mesajınız</label><textarea placeholder="Şikayetinizi veya tercih ettiğiniz randevu saatini yazabilirsiniz."></textarea></div>
+            </div>
+            <label class="kvkk"><input required type="checkbox" /> <span>KVKK Aydınlatma Metni’ni okudum ve randevu talebim için bilgilerimin işlenmesini kabul ediyorum. <a href="#" id="kvkkOpen" style="color:var(--primary);font-weight:900">KVKK metnini oku</a></span></label>
+            <button class="btn btn-primary" style="width:100%;margin-top:15px" type="submit">Randevu Talebi Gönder</button>
+            <div class="success" id="successMsg">Randevu talebiniz başarıyla alındı. En kısa sürede dönüş yapılacaktır.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head reveal">
+          <span>Hasta Yorumları</span>
+          <h2>Güven veren hasta deneyimi</h2>
+          <p>Şeffaf iletişim, hijyenik klinik ortamı ve konforlu tedavi süreci hastalarımız için önceliğimizdir.</p>
+        </div>
+        <div class="comments">
+          <div class="card reveal"><div class="stars">★★★★★</div><h3>Ayşe K.</h3><p>Muayene sürecinden tedavi planına kadar her şey çok net anlatıldı. Klinik temiz ve oldukça güven vericiydi.</p></div>
+          <div class="card reveal"><div class="stars">★★★★★</div><h3>Emre T.</h3><p>İmplant tedavim öncesinde tüm süreç ayrıntılı şekilde açıklandı. Kendimi rahat hissettim.</p></div>
+          <div class="card reveal"><div class="stars">★★★★★</div><h3>Selin A.</h3><p>Gülüş tasarımı için başvurdum. Sonuç doğal ve estetik oldu, iletişimleri çok profesyoneldi.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="konum" class="about">
+      <div class="container location-grid">
+        <div class="reveal">
+          <div class="text-head">
+            <span>Konum</span>
+            <h2>Kliniğimize kolay ulaşım</h2>
+            <p>Merkezi konumumuz ve kolay ulaşım avantajıyla randevularınıza rahatça gelebilirsiniz.</p>
+          </div>
+          <div class="card">
+            <h3>DentaNova Diş Kliniği</h3>
+            <p>Atatürk Bulvarı No:24, Kat:2, İstanbul</p><br>
+            <p><b>Telefon:</b> 0212 000 00 00</p>
+            <p><b>E-posta:</b> bilgi@dentanova.com</p>
+          </div>
+        </div>
+        <iframe class="map reveal" loading="lazy" allowfullscreen src="https://www.google.com/maps?q=%C4%B0stanbul%20Taksim&output=embed"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="color:white;margin-bottom:12px"><span class="logo-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8 2 5 5 5 9c0 5 3 11 5 11 1.3 0 1-4 2-4s.7 4 2 4c2 0 5-6 5-11 0-4-3-7-7-7z" fill="white"/></svg></span><span>DentaNova</span></div>
+          <p>Modern diş sağlığı hizmetleri, uzman hekim kadrosu ve konforlu klinik deneyimi.</p>
+        </div>
+        <div><h3>Sayfalar</h3><p><a href="#hakkimizda">Hakkımızda</a></p><p><a href="#hizmetler">Hizmetler</a></p><p><a href="#nedenbiz">Neden Biz</a></p><p><a href="#randevu">Randevu Al</a></p></div>
+        <div><h3>İletişim</h3><p>0212 000 00 00</p><p>WhatsApp: Numara eklenecek</p><p>İstanbul / Türkiye</p></div>
+      </div>
+      <div class="copy">© 2026 DentaNova Diş Kliniği. Tüm hakları saklıdır.</div>
+    </div>
+  </footer>
+
+  <a class="whatsapp" href="#randevu" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 3C9 3 3.5 8.4 3.5 15.2c0 2.7.9 5.2 2.3 7.3L4 29l6.8-1.8c2 .9 3.4 1.2 5.2 1.2 7 0 12.5-5.4 12.5-12.2C28.5 8.4 23 3 16 3z" fill="white"/></svg></a>
+
+  <div class="modal" id="kvkkModal">
+    <div class="modal-content">
+      <button class="close" id="kvkkClose">Kapat</button>
+      <h2>KVKK Aydınlatma Metni</h2>
+      <p>Randevu formu üzerinden iletilen ad, soyad, telefon, tercih edilen hizmet ve mesaj bilgileri; randevu talebinin değerlendirilmesi ve iletişim kurulması amacıyla işlenir.</p>
+      <p>Kişisel veriler, ilgili mevzuata uygun olarak korunur ve yalnızca hizmet sürecinin yürütülmesi için kullanılır.</p>
+      <p>Formu gönderen kullanıcı, randevu talebi için kendisiyle iletişime geçilmesini kabul eder.</p>
+    </div>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const menu = document.getElementById('menu');
+    menuBtn.addEventListener('click', () => menu.classList.toggle('active'));
+    document.querySelectorAll('#menu a').forEach(link => link.addEventListener('click', () => menu.classList.remove('active')));
+
+    const form = document.getElementById('appointmentForm');
+    const successMsg = document.getElementById('successMsg');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      successMsg.style.display = 'block';
+      form.reset();
+      setTimeout(() => { successMsg.style.display = 'none'; }, 6000);
+    });
+
+    const kvkkOpen = document.getElementById('kvkkOpen');
+    const kvkkClose = document.getElementById('kvkkClose');
+    const kvkkModal = document.getElementById('kvkkModal');
+    kvkkOpen.addEventListener('click', function(e){e.preventDefault(); kvkkModal.style.display='flex';});
+    kvkkClose.addEventListener('click', () => kvkkModal.style.display='none');
+    kvkkModal.addEventListener('click', e => { if(e.target === kvkkModal) kvkkModal.style.display='none'; });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){ entry.target.classList.add('active'); }
+      });
+    }, {threshold: .12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
